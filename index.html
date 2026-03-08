@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Restaurant Food Order</title>
+<style>
+body{
+background:#111;
+color:#eee;
+font-family:Arial;
+}
+.container{
+width:600px;
+margin:auto;
+background:#1e1e1e;
+padding:20px;
+margin-top:40px;
+}
+input,select,textarea,button{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:15px;
+background:#222;
+color:#eee;
+border:1px solid #444;
+}
+.radio-group input,.checkbox-group input{
+width:auto;
+margin-right:5px;
+}
+#totalBox{
+background:#222;
+padding:10px;
+margin-top:10px;
+}
+#billBox{
+position:fixed;
+top:20px;
+right:20px;
+background:#1e1e1e;
+padding:15px;
+border:1px solid #444;
+z-index:10;
+width:200px;
+}
+canvas{
+background:#111;
+display:block;
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="billBox">
+<h3>Bill Summary</h3>
+<div id="billTotal">Total: 0</div>
+<div id="discount"></div>
+</div>
+
+<div class="container">
+<h2>Food Order</h2>
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Address</label>
+<textarea id="address"></textarea>
+
+<label>Phone</label>
+<input type="text" id="phone">
+
+<label>Meal Type</label>
+<div class="radio-group">
+<input type="radio" name="meal">Veg
+<input type="radio" name="meal">Non-Veg
+<input type="radio" name="meal">Vegan
+</div>
+
+<label>Food Items</label>
+<div class="checkbox-group">
+<input type="checkbox" class="food" value="0">Pizza
+<input type="checkbox" class="food" value="1">Burger
+<input type="checkbox" class="food" value="2">Pasta
+<input type="checkbox" class="food" value="3">Salad
+</div>
+
+<label>Quantity</label>
+<select id="qty">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+</select>
+
+<label>Delivery Slot</label>
+<select size="3" id="slot">
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Evening</option>
+</select>
+
+<label>Payment Method</label>
+<div class="radio-group">
+<input type="radio" name="pay">Cash
+<input type="radio" name="pay">Card
+<input type="radio" name="pay">UPI
+</div>
+
+<button id="orderBtn" onclick="calculate()">Place Order</button>
+
+<div id="totalBox">Total Amount: 0</div>
+
+<canvas id="receipt" width="400" height="150"></canvas>
+
+</div>
+
+<script>
+var prices=[300,200,250,150];
+
+function calculate(){
+var foods=document.getElementsByClassName("food");
+var qty=parseInt(document.getElementById("qty").value);
+var total=0;
+
+for(var i=0;i<foods.length;i++){
+if(foods[i].checked){
+total+=prices[foods[i].value]*qty;
+}
+}
+
+document.getElementById("totalBox").innerHTML="Total Amount: "+total;
+document.getElementById("billTotal").innerHTML="Total: "+total;
+
+if(total>1000){
+document.getElementById("discount").innerHTML="Discount Applied";
+}else{
+document.getElementById("discount").innerHTML="";
+}
+
+drawReceipt();
+}
+
+function drawReceipt(){
+var c=document.getElementById("receipt");
+var ctx=c.getContext("2d");
+ctx.clearRect(0,0,c.width,c.height);
+ctx.lineWidth=3;
+ctx.strokeStyle="#eee";
+ctx.strokeRect(10,10,380,130);
+}
+
+var btn=document.getElementById("orderBtn");
+btn.onmouseover=function(){
+btn.style.background="#555";
+}
+btn.onmouseout=function(){
+btn.style.background="#222";
+}
+</script>
+
+</body>
+</html>
